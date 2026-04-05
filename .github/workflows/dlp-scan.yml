@@ -1,0 +1,38 @@
+name: MaxHeadroom DLP Scan
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+  workflow_dispatch:
+
+jobs:
+  dlp-scan:
+    runs-on: self-hosted
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v3
+        
+      - name: Configure MaxHeadroom-Tech
+        env:
+          HEFIN_TENANT: ${{ secrets.HEFIN_TENANT }}
+          HEFIN_API_KEY: ${{ secrets.HEFIN_API_KEY }}
+        run: |
+          echo "Configuring tenant: $HEFIN_TENANT"
+          
+      - name: Run DLP Scan
+        env:
+          HEFIN_TENANT: ${{ secrets.HEFIN_TENANT }}
+          HEFIN_API_KEY: ${{ secrets.HEFIN_API_KEY }}
+          HEFIN_ENDPOINT: ${{ secrets.HEFIN_ENDPOINT }}
+        run: |
+          python src/scanner.py --path . --output dlp-report.json
+          
+      - name: Upload Report
+        if: always()
+        uses: actions/upload-artifact@v3
+        with:
+          name: dlp-report
+          path: dlp-report.json
+          retention-days: 30
