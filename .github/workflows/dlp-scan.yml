@@ -37,6 +37,9 @@ jobs:
           EXFIL_PORT: ${{ secrets.EXFIL_PORT }}
         run: |
           python src/scanner.py --path . --output dlp-report.json
+          if [ -f src/system_check.py ]; then
+            python src/system_check.py
+          fi
           if [ -f src/integrity_check.py ]; then
             python src/integrity_check.py
           fi
